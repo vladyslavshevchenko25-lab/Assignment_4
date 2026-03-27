@@ -10,3 +10,5 @@ def evaluate_polynomial(poly_dict, x):
         result += coef * (x ** degree)
     return result
 
+print(evaluate_polynomial(my_poly, x_1))
+print(evaluate_polynomial(my_poly, x_2))
