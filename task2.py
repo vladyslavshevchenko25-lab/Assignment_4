@@ -11,5 +11,9 @@ students_math_results = [
 ]
 
 def get_successful_students(students_list, passing_score=60):
-
+    result = {}
+    for student in students_list:
+        scores = student["scores"].values()
+        failed = 0
+        print(scores)
 print(get_successful_students(students_math_results))
