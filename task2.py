@@ -15,5 +15,11 @@ def get_successful_students(students_list, passing_score=60):
     for student in students_list:
         scores = student["scores"].values()
         failed = 0
-        print(scores)
+        for score in scores:
+            if score <= passing_score:
+                failed += 1
+        if failed == 0:
+            avg = sum(scores) / len(scores)
+            result[student["name"]] = round(avg, 2)
+    return result
 print(get_successful_students(students_math_results))
