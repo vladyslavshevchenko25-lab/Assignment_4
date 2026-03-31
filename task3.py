@@ -27,3 +27,12 @@ def analyze_methods(data):
         report[method]["total_time_ms"] += entry["time_ms"]
         report[method]["max_error"] = max(report[method]["max_error"], entry["error"])
 
+    return report
+
+result = analyze_methods(experiments_data)
+
+for method, stats in result.items():
+    print(f"Метод: {method} \n "
+          f"Максимальна похибка: {stats['max_error']} \n "
+          f"Загальний час: {stats['total_time_ms']} мс \n"
+          f" Кількість ітерацій: {stats['iterations_count']}")
