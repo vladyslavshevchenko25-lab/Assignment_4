@@ -14,3 +14,16 @@ experiments_data = [
 ]
 
 def analyze_methods(data):
+    report = {}
+    for entry in data:
+        method = entry["method"]
+        if method not in report:
+            report[method] = {
+                "max_error": 0,
+                "total_time_ms": 0,
+                "iterations_count": 0
+            }
+        report[method]["iterations_count"] += 1
+        report[method]["total_time_ms"] += entry["time_ms"]
+        report[method]["max_error"] = max(report[method]["max_error"], entry["error"])
+
